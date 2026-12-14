@@ -1,9 +1,6 @@
 pipeline {
     agent any
-    tools {
-        jdk 'JDK'
-        maven 'Maven'
-    }
+
     stages {
         stage('SCM Synchronization') {
             steps {
@@ -22,17 +19,12 @@ pipeline {
                 echo 'Compiling and executing JUnit tests'
                 bat 'mvn clean package'
             }
-            post {
-                always {
-                    junit '**/target/surefire-reports/*.xml'
-                }
-            }
         }
         stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube analysis'
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
+                withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
+                    bat 'mvn sonar:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.token=%SONAR_TOKEN%'
                 }
             }
         }
