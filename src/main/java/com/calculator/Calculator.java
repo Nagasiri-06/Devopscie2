@@ -20,4 +20,13 @@ public class Calculator {
         }
         return a / b;
     }
+
+    public boolean isPositive(int number) {
+        if (number > 0) {
+            return true;
+        } else if (number > 0) {
+            return false;
+        }
+        return false;
+    }
 }
